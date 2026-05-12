@@ -1,0 +1,1312 @@
+/* ============================================================
+   BASE RESET & GLOBAL
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    transition: 0.4s;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(-45deg, #fff5f7, #ffe4ec, #fff0f5, #ffe4e1);
+    background-size: 400% 400%;
+    animation: bgAnimation 10s ease infinite;
+    color: black;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes bgAnimation {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1, h2, h3, p, a, button {
+    text-shadow: 0 0 5px rgba(255, 105, 180, 0.4);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+}
+
+header h1 {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 10px pink, 0 0 20px hotpink, 0 0 30px deeppink;
+}
+
+/* ============================================================
+   LOGO SECTION
+   ============================================================ */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 22px;
+    position: relative;
+}
+
+nav a:hover {
+    color: #ff1493;
+    text-shadow: 0 0 10px hotpink, 0 0 20px deeppink;
+}
+
+/* ============================================================
+   DROPDOWN
+   ============================================================ */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: black;
+    text-decoration: none;
+}
+
+.arrow {
+    font-size: 18px;
+    margin-left: 4px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 42px;
+    left: 0;
+    background: white;
+    min-width: 220px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.25);
+    z-index: 999;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 16px 22px;
+    color: #ff1493;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    position: static;
+    top: 0;
+}
+
+.dropdown-content a:hover {
+    background: #fff0f6;
+    padding-left: 30px;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to bottom, #fff5f7, #ffe4ec);
+}
+
+.hero h2 {
+    font-size: 60px;
+    color: #ff1493;
+    font-family: 'Playfair Display', serif;
+    margin-top: 20px;
+    text-shadow: 0 0 10px pink, 0 0 20px hotpink, 0 0 30px deeppink;
+}
+
+.hero p {
+    font-size: 22px;
+    color: #444;
+    text-shadow: 0 0 8px lightpink;
+}
+
+.hero-content {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.mom-image {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid pink;
+    box-shadow: 0 0 20px lightpink;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+button {
+    margin-top: 20px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    background: #ff1493;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.glow-btn {
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 15px hotpink;
+}
+
+.glow-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px deeppink;
+}
+
+.hero .glow-btn {
+    width: auto;
+    padding: 18px 40px;
+    border-radius: 40px;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 0 20px hotpink;
+    border: none;
+}
+
+/* ============================================================
+   BEAUTY GALLERY
+   ============================================================ */
+.beauty-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 50px 20px;
+}
+
+.beauty-gallery img {
+    width: 250px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid white;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    transition: 0.4s;
+}
+
+.beauty-gallery img:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px hotpink;
+}
+
+.gallery-card {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+    transition: 0.5s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 35px hotpink;
+}
+
+/* ============================================================
+   INSTAGRAM SECTION
+   ============================================================ */
+.instagram-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #ffe4ec, #fff5f7);
+    margin-top: 50px;
+}
+
+.instagram-section h2 {
+    font-size: 50px;
+    color: #ff1493;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 0 10px pink, 0 0 20px hotpink;
+}
+
+.instagram-section p {
+    font-size: 22px;
+    color: #444;
+    width: 70%;
+    margin: 20px auto 0;
+    line-height: 1.8;
+}
+
+.insta-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 18px 40px;
+    border-radius: 40px;
+    text-decoration: none;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 0 20px hotpink;
+    transition: 0.4s;
+}
+
+.insta-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px deeppink;
+}
+
+.instagram-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.instagram-box a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    color: white;
+    padding: 22px 45px;
+    border-radius: 60px;
+    text-decoration: none;
+    font-size: 26px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    transition: 0.4s;
+    box-shadow: 0 0 25px rgba(253, 29, 29, 0.35);
+}
+
+.instagram-box a:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 35px rgba(253, 29, 29, 0.55);
+}
+
+.instagram-logo {
+    width: 45px;
+    height: 45px;
+}
+
+/* ============================================================
+   SERVICES PAGE
+   ============================================================ */
+.services-page {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.services-page h1 {
+    font-size: 75px;
+    color: #ff1493;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 60px;
+    text-shadow: 0 0 15px pink;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 40px 20px;
+}
+
+.service-link {
+    text-decoration: none;
+}
+
+.service-card {
+    width: 220px;
+    height: 170px;
+    background: #ffffff;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 18px rgba(255, 105, 180, 0.18);
+    transition: 0.4s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 28px rgba(255, 20, 147, 0.35);
+}
+
+.service-card h3 {
+    color: #ff1493;
+    font-size: 32px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    text-align: center;
+}
+
+.service-book-btn {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.service-book-btn a {
+    display: inline-block;
+    padding: 20px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.3);
+    transition: 0.3s;
+}
+
+.service-book-btn a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 20, 147, 0.45);
+}
+
+/* ============================================================
+   MAKEUP PAGE
+   ============================================================ */
+.makeup-page {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.makeup-page h1 {
+    font-size: 70px;
+    color: #6b4c57;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+.makeup-box {
+    width: 75%;
+    margin: auto;
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+}
+
+.makeup-box h2 {
+    font-size: 38px;
+    color: #7a4e57;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+}
+
+.makeup-note {
+    color: #7a4e57;
+    font-size: 48px;
+    margin-bottom: 40px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+}
+
+.price-table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    font-family: 'Poppins', sans-serif;
+}
+
+.price-table th,
+.price-table td {
+    width: 50%;
+    text-align: center;
+    padding: 18px;
+}
+
+.price-table th {
+    background: #f8e9ec;
+    color: #5c3b42;
+    font-size: 22px;
+}
+
+.price-table td {
+    color: #444;
+    font-size: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.price-table tr:hover {
+    background: #fff7f8;
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-page {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.contact-page h1 {
+    font-size: 70px;
+    color: #7a4e57;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 50px;
+}
+
+.contact-box {
+    width: 60%;
+    margin: auto;
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.15);
+}
+
+.contact-box h2 {
+    font-size: 40px;
+    color: #ff1493;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+}
+
+.contact-box p {
+    font-size: 24px;
+    color: #555;
+    margin: 20px 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact-box a {
+    color: #ff1493;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-box a:hover {
+    text-decoration: underline;
+}
+
+.whatsapp-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 45px;
+}
+
+.whatsapp-box a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: linear-gradient(135deg, #25D366, #1ebe5d);
+    color: white;
+    padding: 22px 45px;
+    border-radius: 60px;
+    text-decoration: none;
+    font-size: 26px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    transition: 0.4s;
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.35);
+}
+
+.whatsapp-box a:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 35px rgba(37, 211, 102, 0.55);
+}
+
+.whatsapp-logo {
+    width: 45px;
+    height: 45px;
+}
+
+/* ============================================================
+   REVIEWS PAGE
+   ============================================================ */
+.reviews-page {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.reviews-page h1 {
+    font-size: 70px;
+    color: #ff1493;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px pink;
+}
+
+.reviews-subtitle {
+    font-size: 22px;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.review-form-box {
+    width: 65%;
+    margin: auto;
+    padding: 50px;
+    border-radius: 35px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.18),
+                0 0 50px rgba(255, 182, 193, 0.12);
+    border: 2px solid rgba(255, 182, 193, 0.35);
+    margin-bottom: 50px;
+}
+
+.review-form-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.review-form-box input,
+.review-form-box textarea {
+    width: 100%;
+    padding: 22px;
+    border-radius: 22px;
+    border: 2px solid #ffd1e3;
+    background: #fffafd;
+    font-size: 20px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.review-form-box input:focus,
+.review-form-box textarea:focus {
+    border-color: #ff1493;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.2);
+}
+
+.review-form-box textarea {
+    height: 180px;
+    resize: none;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.star {
+    font-size: 42px;
+    color: #d8d8d8;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.star:hover {
+    transform: scale(1.25);
+}
+
+.star.active {
+    color: gold;
+    text-shadow: 0 0 12px gold;
+}
+
+.upload-section {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.upload-label {
+    width: 110px;
+    height: 110px;
+    border-radius: 30px;
+    border: 2px dashed #ffb6d1;
+    background: linear-gradient(to bottom, #fff7fb, #ffeaf3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-label:hover {
+    transform: translateY(-5px);
+    border-color: #ff1493;
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.18);
+}
+
+.upload-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 38px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.25);
+}
+
+.reviews-container {
+    width: 90%;
+    margin: 40px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.review-card {
+    width: 320px;
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.15);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.review-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px hotpink;
+}
+
+.review-card h2 {
+    color: #ff1493;
+    font-size: 30px;
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+}
+
+.stars {
+    color: gold;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.review-card p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.review-upload-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.25);
+}
+
+.review-form-box input[type="file"] {
+    border: none;
+    background: #fff5f7;
+    padding: 15px;
+}
+
+.delete-review {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #ff1493;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+/* ============================================================
+   BOOKING PAGE
+   ============================================================ */
+.booking-page {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.booking-page h1 {
+    font-size: 70px;
+    color: #ff1493;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 50px;
+}
+
+.booking-box {
+    width: 60%;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    padding: 50px;
+    border-radius: 35px;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.15);
+}
+
+.booking-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.booking-box input,
+.booking-box select,
+.booking-box textarea {
+    width: 100%;
+    padding: 22px;
+    border-radius: 22px;
+    border: 2px solid #ffd1e3;
+    background: #fffafd;
+    font-size: 18px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.booking-box textarea {
+    height: 150px;
+    resize: none;
+}
+
+.booking-box input:focus,
+.booking-box select:focus,
+.booking-box textarea:focus {
+    border-color: #ff1493;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.15);
+}
+
+.book-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    padding: 20px;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.3);
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    transform: scale(1.03);
+}
+
+/* ============================================================
+   CLASSES PAGE
+   ============================================================ */
+.classes-page {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.classes-page h1 {
+    font-size: 70px;
+    color: #ff1493;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px pink;
+}
+
+.classes-subtitle {
+    font-size: 22px;
+    color: #555;
+    margin-bottom: 60px;
+}
+
+.classes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    width: 90%;
+    margin: auto;
+    align-items: stretch;
+}
+
+.class-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    padding: 40px 30px;
+    border-radius: 35px;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.12);
+    transition: 0.4s;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.class-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 35px rgba(255, 20, 147, 0.25);
+}
+
+.class-card h2 {
+    color: #ff1493;
+    font-size: 38px;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.class-card p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.class-card a {
+    display: inline-block;
+    padding: 16px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.25);
+    transition: 0.3s;
+}
+
+.class-card a:hover {
+    transform: scale(1.05);
+}
+
+.class-contact {
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 35px;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.25);
+}
+
+.classes-contact {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+    align-items: center;
+}
+
+.classes-contact a {
+    display: inline-block;
+    padding: 22px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    background: linear-gradient(to right, #ff1493, #ff69b4);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.25);
+    transition: 0.3s;
+}
+
+.classes-contact a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 20, 147, 0.4);
+}
+
+/* ============================================================
+   BACKGROUND DOODLE
+   ============================================================ */
+.background-doodle {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE — max-width: 768px
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* --- Header --- */
+    header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 15px;
+        gap: 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    /* --- Logo --- */
+    .logo-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    /* --- Nav --- */
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    nav a,
+    .dropbtn {
+        font-size: 15px;
+        padding: 6px 8px;
+        margin: 0;
+    }
+
+    .dropdown-content {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 38px;
+        min-width: 170px;
+    }
+
+    /* --- Hero --- */
+    .hero {
+        padding: 50px 16px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .mom-image {
+        width: 180px;
+        height: 180px;
+    }
+
+    /* --- Buttons (full width on mobile) --- */
+    .hero .glow-btn,
+    .insta-btn,
+    .service-book-btn a,
+    .classes-contact a,
+    .book-btn {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        font-size: 17px;
+        padding: 15px 20px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .whatsapp-box a,
+    .instagram-box a {
+        width: 100%;
+        justify-content: center;
+        font-size: 17px;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .whatsapp-logo,
+    .instagram-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* --- Gallery --- */
+    .beauty-gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 30px 15px;
+    }
+
+    .gallery-card {
+        width: 100%;
+    }
+
+    .beauty-gallery img {
+        width: 100%;
+        height: 240px;
+    }
+
+    /* --- Instagram section --- */
+    .instagram-section {
+        padding: 55px 16px;
+    }
+
+    .instagram-section h2 {
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    .instagram-section p {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    /* --- Page headings --- */
+    .services-page h1,
+    .makeup-page h1,
+    .reviews-page h1,
+    .contact-page h1,
+    .classes-page h1,
+    .booking-page h1 {
+        font-size: 38px;
+        line-height: 1.2;
+    }
+
+    /* --- Services --- */
+    .services-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 15px;
+    }
+
+    .service-card {
+        width: 92%;
+        height: auto;
+        min-height: 120px;
+        padding: 20px;
+    }
+
+    .service-card h3 {
+        font-size: 26px;
+    }
+
+    /* --- Makeup / Booking / Contact / Reviews boxes --- */
+    .makeup-box,
+    .contact-box,
+    .review-form-box,
+    .booking-box {
+        width: 95%;
+        padding: 22px 18px;
+    }
+
+    .makeup-note {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    .makeup-box h2 {
+        font-size: 28px;
+    }
+
+    /* --- Price table (scrollable) --- */
+    .price-table {
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 10px 12px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* --- Contact box --- */
+    .contact-box h2 {
+        font-size: 28px;
+    }
+
+    .contact-box p {
+        font-size: 16px;
+        word-break: break-word;
+        line-height: 1.8;
+    }
+
+    /* --- Reviews form --- */
+    .review-form-box input,
+    .review-form-box textarea {
+        font-size: 16px;
+        padding: 16px;
+    }
+
+    .star {
+        font-size: 32px;
+    }
+
+    .star-rating {
+        gap: 8px;
+    }
+
+    .review-card {
+        width: 100%;
+    }
+
+    .review-upload-image {
+        height: 200px;
+    }
+
+    .upload-label {
+        width: 95px;
+        height: 95px;
+    }
+
+    .upload-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 30px;
+    }
+
+    /* --- Classes --- */
+    .classes-container {
+        display: flex;
+        flex-direction: column;
+        width: 95%;
+        gap: 22px;
+    }
+
+    .class-card {
+        width: 100%;
+        min-height: auto;
+        padding: 28px 20px;
+    }
+
+    .class-card h2 {
+        font-size: 28px;
+    }
+
+    .class-card p {
+        font-size: 16px;
+    }
+
+    .classes-contact {
+        margin-top: 35px;
+    }
+
+    /* --- Doodle --- */
+    .background-doodle,
+    .contact-doodle {
+        width: 340px;
+        opacity: 0.07;
+    }
+}
+
+/* ============================================================
+   SMALL PHONES — max-width: 400px
+   ============================================================ */
+@media (max-width: 400px) {
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav a,
+    .dropbtn {
+        font-size: 13px;
+        padding: 5px 6px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .services-page h1,
+    .makeup-page h1,
+    .reviews-page h1,
+    .contact-page h1,
+    .classes-page h1,
+    .booking-page h1 {
+        font-size: 30px;
+    }
+
+    .makeup-note {
+        font-size: 22px;
+    }
+
+    .price-table th,
+    .price-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+[id] {
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
